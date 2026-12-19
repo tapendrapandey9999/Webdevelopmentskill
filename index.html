@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBite — Canteen Budget Meal Planner</title>
+  <meta
+    name="description"
+    content="Enter your daily campus canteen budget and dietary preferences to discover balanced, high-protein, and pocket-friendly meal combinations."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" role="banner">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 14h18a9 9 0 0 1-18 0Z" />
+            <path d="M9 10c0-2 1.2-2.6 1.2-4" />
+            <path d="M14 10c0-2 1.2-2.6 1.2-4" />
+            <path d="M19 10c0-2 1.2-2.6 1.2-4" />
+            <path d="M7 22h14" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CampusBite</span>
+          <span class="brand-sub">Canteen Budget Meal Planner</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button type="button" class="nav-tab is-active" data-view="planner" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">✦</span>
+          <span>Planner</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="menu">
+          <span class="nav-icon" aria-hidden="true">≡</span>
+          <span>Menu</span>
+          <span class="nav-count" id="nav-menu-count">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="weekly">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Weekly</span>
+          <span class="nav-count" id="nav-weekly-count">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="saved">
+          <span class="nav-icon" aria-hidden="true">♡</span>
+          <span>Saved</span>
+          <span class="nav-count" id="nav-saved-count">0</span>
+        </button>
+      </nav>
+
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span id="theme-icon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- ==================== VIEW: PLANNER ==================== -->
+    <section id="view-planner" class="view is-active" aria-label="Meal Planner">
+      <div class="hero-strip">
+        <div>
+          <p class="eyebrow">Smart Campus Nutrition</p>
+          <h1>Eat well on a student budget.</h1>
+          <p class="hero-copy">
+            Set your daily canteen spend (like ₹100) and preferences. We’ll pair balanced, filling meals across campus counters while tracking protein, calories, and leftover chai money.
+          </p>
+        </div>
+        <div class="hero-stat-card" aria-hidden="true">
+          <div class="hero-stat-item">
+            <strong id="hero-dish-count">40+</strong>
+            <span>Campus Dishes</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <strong>4</strong>
+            <span>Diet Goals</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <strong>₹10+</strong>
+            <span>Items Included</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="planner-grid">
+        <!-- Control Panel -->
+        <aside class="panel controls-panel" aria-label="Budget and preference controls">
+          <form id="planner-form" novalidate>
+            <div class="control-group">
+              <div class="label-row">
+                <label for="budget-input" class="control-label">Daily Food Budget</label>
+                <span class="budget-readout" id="budget-readout">₹100</span>
+              </div>
+              <div class="budget-input-wrap">
+                <span class="currency-prefix" aria-hidden="true">₹</span>
+                <input
+                  id="budget-input"
+                  name="budget"
+                  type="number"
+                  min="15"
+                  max="1000"
+                  step="5"
+                  value="100"
+                  inputmode="numeric"
+                  aria-describedby="budget-help"
+                />
+              </div>
+              <input
+                id="budget-slider"
+                type="range"
+                min="30"
+                max="300"
+                step="5"
+                value="100"
+                aria-label="Adjust daily budget slider"
+              />
+              <div class="chip-row" role="group" aria-label="Quick budget presets">
+                <button type="button" class="preset-chip" data-budget="60">₹60</button>
+                <button type="button" class="preset-chip" data-budget="80">₹80</button>
+                <button type="button" class="preset-chip is-selected" data-budget="100">₹100</button>
+                <button type="button" class="preset-chip" data-budget="150">₹150</button>
+                <button type="button" class="preset-chip" data-budget="200">₹200</button>
+              </div>
+              <p class="field-help" id="budget-help">Enter between ₹15 and ₹1,000 per day.</p>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Dietary Preference</span>
+              <div class="pill-grid" id="diet-options" role="radiogroup" aria-label="Dietary preference">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Optimization Goal</span>
+              <div class="goal-grid" id="goal-options" role="radiogroup" aria-label="Optimization goal">
+                <button type="button" class="goal-card is-selected" data-goal="balanced" role="radio" aria-checked="true">
+                  <strong>Balanced</strong>
+                  <span>Best macro mix</span>
+                </button>
+                <button type="button" class="goal-card" data-goal="protein" role="radio" aria-checked="false">
+                  <strong>High Protein</strong>
+                  <span>Max g per ₹</span>
+                </button>
+                <button type="button" class="goal-card" data-goal="light" role="radio" aria-checked="false">
+                  <strong>Light &amp; Lean</strong>
+                  <span>Fiber &amp; fewer kcal</span>
+                </button>
+                <button type="button" class="goal-card" data-goal="savings" role="radio" aria-checked="false">
+                  <strong>Max Savings</strong>
+                  <span>Keep more ₹</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Meals to Include</span>
+              <div class="slot-checks" id="slot-options">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="label-row">
+                <span class="control-label">Spice Tolerance</span>
+                <span class="tiny-badge" id="spice-label">Any</span>
+              </div>
+              <div class="segmented" id="spice-options" role="radiogroup" aria-label="Spice tolerance">
+                <button type="button" data-spice="1" role="radio" aria-checked="false">Mild</button>
+                <button type="button" data-spice="2" role="radio" aria-checked="false">Medium</button>
+                <button type="button" class="is-selected" data-spice="3" role="radio" aria-checked="true">Any Spice</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Exclude Allergens</span>
+              <div class="chip-row" id="allergen-options">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div id="locked-banner" class="locked-banner" hidden>
+              <span id="locked-summary">0 pinned</span>
+              <button type="button" class="text-link" id="clear-locks-btn">Clear pins</button>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block" id="generate-btn">
+                Generate Meal Plans
+              </button>
+              <div class="action-split">
+                <button type="button" class="btn btn-secondary" id="shuffle-btn">
+                  ↻ Shuffle Combos
+                </button>
+                <button type="button" class="btn btn-ghost" id="reset-prefs-btn">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Results Column -->
+        <div class="results-col" aria-live="polite">
+          <div id="planner-alert" class="alert-box" role="alert" hidden></div>
+
+          <!-- Comparison Tabs / Cards for 3 Generated Combos -->
+          <div id="plan-switcher" class="plan-switcher" hidden></div>
+
+          <!-- Active Meal Plan Card -->
+          <div id="active-plan-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MENU ==================== -->
+    <section id="view-menu" class="view" aria-label="Canteen Menu" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Full Campus Catalog</p>
+          <h2>Canteen Menu &amp; Prices</h2>
+          <p class="muted">Browse every dish used by the planner or add items from your own hostel/college canteen.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-add-item-btn">+ Add Custom Item</button>
+      </div>
+
+      <div class="toolbar panel">
+        <input
+          type="search"
+          id="menu-search"
+          class="search-input"
+          placeholder="Search dishes, counters (e.g. Poha, Soya, South Canteen)…"
+          aria-label="Search canteen menu"
+        />
+        <select id="menu-slot-filter" aria-label="Filter by meal slot">
+          <option value="all">All Meals</option>
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="snack">Evening Snack</option>
+          <option value="dinner">Dinner</option>
+        </select>
+        <select id="menu-diet-filter" aria-label="Filter by diet">
+          <option value="all">All Diets</option>
+          <option value="veg">Vegetarian</option>
+          <option value="egg">Eggetarian</option>
+          <option value="non-veg">Non-Veg</option>
+          <option value="vegan">Vegan</option>
+          <option value="jain">Jain-Friendly</option>
+          <option value="gluten-free">Gluten-Free</option>
+        </select>
+        <select id="menu-sort" aria-label="Sort menu items">
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="protein-desc">Protein: High to Low</option>
+          <option value="value-desc">Best Protein / ₹</option>
+        </select>
+      </div>
+
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW: WEEKLY ==================== -->
+    <section id="view-weekly" class="view" aria-label="Weekly Meal Plan" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">7-Day Budget Tracker</p>
+          <h2>Weekly Campus Plan</h2>
+          <p class="muted">Track your daily canteen combinations from Monday to Sunday and keep your weekly food budget in check.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="print-weekly-btn">Print Week</button>
+          <button type="button" class="btn btn-ghost danger-text" id="clear-weekly-btn">Clear Week</button>
+        </div>
+      </div>
+
+      <div id="weekly-summary" class="kpi-strip"></div>
+      <div id="weekly-grid" class="weekly-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW: SAVED ==================== -->
+    <section id="view-saved" class="view" aria-label="Saved Meal Plans" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Your Go-To Combos</p>
+          <h2>Saved Meal Plans</h2>
+          <p class="muted">Load your favorite campus combinations back into the planner with one click.</p>
+        </div>
+      </div>
+
+      <div id="saved-grid" class="saved-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CampusBite</strong> — Canteen Budget Meal Planner. Nutrition values are approximate per standard campus serving.</p>
+      <p class="muted">Works offline in your browser · Preferences &amp; saved plans stay in local storage.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: SWAP DISH ==================== -->
+  <div id="swap-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="swap-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="swap-modal-title">Swap Meal</h3>
+          <p class="muted" id="swap-modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="swap-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="swap-modal-body" class="modal-body swap-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD CUSTOM ITEM ==================== -->
+  <div id="add-item-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-item-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="add-item-title">Add Canteen Dish</h3>
+          <p class="muted">Add a dish from your own campus canteen so the planner can include it.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="add-item-modal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="add-item-form" class="modal-body" novalidate>
+        <div id="add-item-error" class="alert-box" role="alert" hidden></div>
+
+        <div class="form-row">
+          <label for="ci-name">Dish Name *</label>
+          <input id="ci-name" type="text" required maxlength="60" placeholder="e.g. Paneer Frankie Roll" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="ci-price">Price (₹) *</label>
+            <input id="ci-price" type="number" required min="5" max="500" step="1" placeholder="35" />
+          </div>
+          <div class="form-row">
+            <label for="ci-counter">Canteen Counter</label>
+            <input id="ci-counter" type="text" maxlength="40" placeholder="Main Mess" />
+          </div>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="form-row">
+            <label for="ci-calories">Calories *</label>
+            <input id="ci-calories" type="number" required min="20" max="2000" placeholder="350" />
+          </div>
+          <div class="form-row">
+            <label for="ci-protein">Protein (g) *</label>
+            <input id="ci-protein" type="number" required min="0" max="150" step="0.5" placeholder="14" />
+          </div>
+          <div class="form-row">
+            <label for="ci-carbs">Carbs (g)</label>
+            <input id="ci-carbs" type="number" min="0" max="300" step="0.5" placeholder="45" />
+          </div>
+          <div class="form-row">
+            <label for="ci-fat">Fat (g)</label>
+            <input id="ci-fat" type="number" min="0" max="150" step="0.5" placeholder="10" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Suitable Meal Slots *</label>
+          <div class="chip-row">
+            <label class="check-chip"><input type="checkbox" name="ci-slot" value="breakfast" /> Breakfast</label>
+            <label class="check-chip"><input type="checkbox" name="ci-slot" value="lunch" checked /> Lunch</label>
+            <label class="check-chip"><input type="checkbox" name="ci-slot" value="snack" /> Snack</label>
+            <label class="check-chip"><input type="checkbox" name="ci-slot" value="dinner" checked /> Dinner</label>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="ci-diet">Diet Type</label>
+            <select id="ci-diet">
+              <option value="veg">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="egg">Eggetarian</option>
+              <option value="non-veg">Non-Veg</option>
+              <option value="jain">Jain-Friendly</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="ci-spice">Spice Level</label>
+            <select id="ci-spice">
+              <option value="0">No Spice</option>
+              <option value="1" selected>Mild</option>
+              <option value="2">Medium</option>
+              <option value="3">Spicy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="ci-note">Short Description</label>
+          <input id="ci-note" type="text" maxlength="100" placeholder="Quick note about this meal" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="add-item-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ASSIGN TO WEEK DAY ==================== -->
+  <div id="assign-day-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="assign-day-title" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <div>
+          <h3 id="assign-day-title">Add to Weekly Plan</h3>
+          <p class="muted">Pick a day to assign this meal combination.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="assign-day-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="assign-day-body" class="modal-body day-pick-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (ordered classic scripts for seamless file:// and HTTP support) -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
